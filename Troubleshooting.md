@@ -41,11 +41,12 @@ Common issues and their solutions.
 1. **Grant Accessibility Permission**:
    - Go to System Settings → Privacy & Security → Accessibility
    - Find and enable ClickerRemoteReceiver
-   - If already enabled, toggle off and on
+   - **Restart the app**: Click the menu bar icon → Debug → Restart App
+   - If already enabled, toggle off and on, then restart
 
 2. **Check Frontmost App**: Ensure your presentation app (Keynote, PowerPoint) is in focus
 
-3. **Test with TextEdit**: Open TextEdit and try — you should see up/down arrow behavior
+3. **Test with TextEdit**: Open TextEdit and try — you should see left/right arrow behavior
 
 ### Wrong Key Actions
 
@@ -54,8 +55,8 @@ Common issues and their solutions.
 **Solutions**:
 
 - Different presentation apps may use different keys
-- ClickerRemote sends Up/Down arrow keys
-- Most apps: Down = Next, Up = Previous
+- ClickerRemote sends Right/Left arrow keys
+- Most apps: Right = Next, Left = Previous
 - Some apps may be configured differently
 
 ## Build Issues
@@ -78,7 +79,7 @@ security find-identity -v -p codesigning
 
 **Check the log**:
 ```bash
-make notary-log
+just notary-log
 # Then view specific submission:
 xcrun notarytool log <submission-id> --keychain-profile notarytool-profile
 ```
@@ -132,6 +133,35 @@ info:
 ```
 
 Keys must be in `info.properties`, not just the source Info.plist files.
+
+## Apple Watch Issues
+
+### Watch Not Connecting
+
+**Symptoms**: Watch app shows "Disconnected", commands don't work
+
+**Solutions**:
+
+1. **iPhone app must be running**: The Watch connects through the iPhone, not directly to the Mac
+2. **Check iPhone connection**: The iPhone must be connected to the Mac first
+3. **Relaunch Watch app**: Force-quit and reopen on the Watch
+4. **Check WCSession**: Ensure the Watch is paired and the Watch app is installed
+
+### Watch Commands Not Reaching Mac
+
+**Symptoms**: Watch shows "Connected" but slides don't change
+
+**Solutions**:
+
+1. **iPhone screen locked**: The iPhone disables auto-lock while connected, but if you manually lock it, the MultipeerConnectivity session drops. Unlock the iPhone to restore the connection
+2. **iPhone app in background**: Bring the ClickerRemote app to the foreground on the iPhone
+3. **Retry mechanism**: The Watch retries commands up to 3 times — wait a moment and try again
+
+### Watch Timer Reset Not Working
+
+**Solution**: Long press (not tap) the timer display. You should feel a strong haptic pulse confirming the reset.
+
+---
 
 ## SwiftUI Issues
 

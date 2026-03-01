@@ -1,6 +1,6 @@
 # ClickerRemote Developer Wiki
 
-Welcome to the ClickerRemote developer documentation. This wiki contains technical information for developers who want to build, modify, or contribute to the project.
+Welcome to the ClickerRemote developer documentation. This wiki contains technical documentation for developers who want to build, modify, or contribute to the project.
 
 ## Quick Links
 
@@ -15,14 +15,18 @@ Welcome to the ClickerRemote developer documentation. This wiki contains technic
 
 ## Project Overview
 
-ClickerRemote is a presentation remote system consisting of two apps:
+ClickerRemote is a presentation remote system consisting of three apps:
 
-- **ClickerRemote** (iOS) — Remote control app for iPhone
-- **ClickerRemoteReceiver** (macOS) — Menu bar app that receives commands
+- **ClickerRemote** (iOS v1.6) — Remote control app for iPhone
+- **ClickerRemoteReceiver** (macOS v1.2) — Menu bar app that receives commands
+- **ClickerWatch** (watchOS v1.6) — Apple Watch companion for wrist-based control
 
 ```mermaid
 %%{init: {'theme': 'dark'}}%%
 graph LR
+    subgraph Watch
+        W[ClickerWatch]
+    end
     subgraph iPhone
         A[ClickerRemote]
     end
@@ -33,6 +37,7 @@ graph LR
         C[Keynote / PowerPoint / Slides]
     end
 
+    W -->|WatchConnectivity| A
     A -->|MultipeerConnectivity| B
     B -->|CGEvent Keystrokes| C
 
@@ -45,24 +50,27 @@ graph LR
 |-----------|------------|
 | Language | Swift 5.9 |
 | UI Framework | SwiftUI |
-| Networking | MultipeerConnectivity |
+| Networking | MultipeerConnectivity, WatchConnectivity |
 | Build System | XcodeGen + xcodebuild |
 | macOS Target | 14.0+ (Sonoma) |
 | iOS Target | 18.0+ |
+| watchOS Target | 10.0+ |
 
 ## Repository Structure
 
 ```
 clicker/
 ├── project.yml          # XcodeGen configuration
-├── Makefile             # Build automation
+├── justfile             # Build automation
 ├── Shared/              # Shared code between apps
 │   └── RemoteCommand.swift
 ├── MacApp/              # macOS menu bar app
 ├── iPhoneApp/           # iOS remote control app
-├── docs/                # MkDocs documentation
+├── WatchApp/            # watchOS companion app
 ├── wiki/                # GitHub Wiki source
-└── Casks/               # Homebrew cask formula
+├── public/              # Logos and screenshots
+├── build/               # Build artifacts
+└── .github/             # GitHub Actions workflows
 ```
 
 ## Distribution
@@ -70,8 +78,9 @@ clicker/
 | App | Distribution | Link |
 |-----|--------------|------|
 | ClickerRemoteReceiver | GitHub Releases (DMG) | [Releases](https://github.com/douinc/clicker/releases) |
-| ClickerRemoteReceiver | Homebrew Cask | `brew tap douinc/clicker && brew install --cask clicker-remote-receiver` |
-| ClickerRemote | App Store | [Coming Soon](https://apps.apple.com) |
+| ClickerRemoteReceiver | Homebrew Cask | `brew tap douinc/tap && brew install --cask clicker-remote-receiver` |
+| ClickerRemote | App Store | [App Store](https://apps.apple.com/us/app/clickerremote/id6758130180) |
+| ClickerWatch | Bundled with iOS app | Installs automatically via Watch app |
 
 ## License
 
