@@ -231,8 +231,6 @@ graph TD
     Remote --> TimerView[TimerView]
 
     TimerView --> Settings[TimerSettingsView]
-
-    classDef default fill:#1a1a2e,stroke:#00ff41,color:#00ff41
 ```
 
 ### State Management
@@ -260,8 +258,6 @@ stateDiagram-v2
 
     Expired --> Subscribed: Purchase
     Subscribed --> Expired: Subscription Ends
-
-    classDef default fill:#1a1a2e,stroke:#00ff41,color:#00ff41
 ```
 
 ## Data Persistence
