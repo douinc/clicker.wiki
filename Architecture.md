@@ -107,8 +107,6 @@ sequenceDiagram
 
     iPhone->>Mac: Disconnect
     Note over Mac: Return to advertising
-
-    classDef default fill:#1a1a2e,stroke:#00ff41,color:#00ff41
 ```
 
 ## Mac App Architecture
